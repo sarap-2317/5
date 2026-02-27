@@ -1,0 +1,142 @@
+:root {
+    /* ":root" sirve para guardar variables que se usan en todo el archivo */
+
+    /* "--dia-bg" es el color del fondo cuando es de día 
+    "--dia-texto" es el color del texto en modo día
+    "--dia-boton" es el color del botón en modo día*/
+    --dia-bg: #87CEEB;
+    --dia-texto: #2c3e50; 
+    --dia-boton: #f39c12;
+    
+    /* lo mismo pero para el modo noche */
+    --noche-bg: #1a2a3a;
+    --noche-texto: #ecf0f1;
+    --noche-boton: #9b59b6;
+    
+    /*  controlan la velocidad de la animacion */
+    --transicion-lenta: 2s ease;
+    --transicion-rapida: 0.5s ease;
+}
+
+body {
+   /*se establece como se vera la pagina*/
+    margin: 0; 
+    height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* "background-color" cambia el color del fondo usando una variable */
+    background-color: var(--dia-bg);
+    /* "color" cambia el color del texto */
+    color: var(--dia-texto);
+    
+    /* "transition" controla la transiscion de los modos noche y sol */
+    transition: background-color var(--transicion-lenta), color var(--transicion-lenta);
+    /* "overflow:hidden" oculta lo que se sale de la pantalla */
+    overflow: hidden;
+}
+
+.contenedor-central {
+ 
+    text-align: center; 
+    background: rgba(255, 255, 255, 0.5); 
+    padding: 50px; 
+    border-radius: 30px; 
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+    width: 350px; 
+}
+
+.ilustracion {
+    /* mas visualizacion de las pagina  */
+    position: relative;
+    height: 120px; 
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icono {
+
+    position: absolute;
+    /* "width" y "height" cambian el tamaño */
+    width: 100px;
+    height: 100px;
+    transition: opacity 1.5s ease, transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* diseño de lo oculto */
+.oculto {
+    /* "opacity:0" hace invisible la imagen */
+    opacity: 0; 
+    /* "transform" mueve y rota la imagen */
+    transform: translateY(30px) rotate(45deg); 
+}
+
+/* diseño del boton */
+#interruptor {
+
+    margin-top: 20px;
+    padding: 15px 35px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    cursor: pointer; 
+    border: none;
+    border-radius: 50px;
+    /* "background-color" cambia el color del boton */
+    background-color: var(--dia-boton);
+    /* "color" cambia el color del texto */
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); 
+    transition: all var(--transicion-rapida);
+}
+
+#interruptor:hover {
+
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.1); 
+}
+
+#interruptor:active {
+    /* cuando se presiona el boton baja un poco */
+    transform: translateY(1px); 
+}
+
+body.modo-noche {
+    /* cambia el fondo a modo noche */
+    background-color: var(--noche-bg);
+    /* cambia el color del texto */
+    color: var(--noche-texto);
+}
+
+body.modo-noche .contenedor-central {
+    /* cambia el fondo del cuadro central */
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.modo-noche #interruptor {
+
+    background-color: var(--noche-boton);
+    box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4);
+}
+
+#icono-sol:not(.oculto) {
+    /* "animation" hace que el sol gire */
+    animation: rotar 20s linear infinite;
+}
+
+/* "@keyframes" sirve para crear una animacisson */
+@keyframes rotar {
+    /* "from" es el inicio de la animacion */
+    from { transform: rotate(0deg); } 
+    /* "to" es el final de la animacion */
+    to { transform: rotate(360deg); } 
+}

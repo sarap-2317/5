@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!--"charset" sirve para que el navegador pueda mostrar acentos, símbolos y letras especiales tipo ñ,ü-->
+    <meta charset="UTF-8">
+    <title>Transicion Dia y Noche</title>
+
+    <!--"link" y "href" sirven para conectar el archivo HTML con el archivo CSS 
+    para darle colores, animaciones y ajustar tamaños-->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!--class="modo-dia" indica que la página inicia en modo día y puede cambiar a modo noche usando JavaScript-->
+<body class="modo-dia"> 
+    <!--"div" es para organizar todo el contenido-->
+    <div class="contenedor-central">
+        <div class="ilustracion">
+            
+            <!--"id"sirve para identificar esta imagen en JavaScript-->
+            <!--"class se usa para darle estilo desde CSS -->
+            <img src="https://img.icons8.com/?size=100&id=arTIUtO5zOTy&format=png&color=000000" id="icono-sol" class="icono">
+
+            <!-- "id" identifica la imagen de la luna-->
+            <!--"class="oculto"" sirve para que no se muestre al inici o -->
+            <img src="https://img.icons8.com/?size=100&id=njYtiuGq8w1i&format=png&color=000000" id="icono-luna" class="icono oculto">
+        </div>
+
+        <h1>Rotacion de la Tierra</h1>
+
+        <p id="mensaje">¡Buenos dias estrellitas, la tierra les dice hola!</p>
+        
+        <!--
+    "id="interruptor""" se usa para detectar el botón en JavaScript -->
+        <button id="interruptor">Hacer de Noche</button>
+    </div>
+
+    <script src="edit.js"></script>
+    
+</body>
+</html>
